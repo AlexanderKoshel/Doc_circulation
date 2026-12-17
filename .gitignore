@@ -1,2 +1,8 @@
 .obsidian/*
 
+
+# Local execution results and database files
+reports/rgr2/artifacts/
+*.mdf
+*.ldf
+*.bak
