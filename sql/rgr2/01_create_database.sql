@@ -8,10 +8,12 @@ BEGIN
     DECLARE @log nvarchar(4000) = CONVERT(nvarchar(4000), SERVERPROPERTY('InstanceDefaultLogPath'));
     IF @data IS NULL OR @log IS NULL
         THROW 51000, 'SQL Server did not return default file directories.', 1;
+    -- Unique physical names avoid collisions with files owned by another LocalDB instance.
+    DECLARE @fileTag nvarchar(32) = REPLACE(CONVERT(nvarchar(36), NEWID()), N'-', N'');
     DECLARE @sql nvarchar(max) = N'CREATE DATABASE [Doc_circulation_db]
-    ON PRIMARY (NAME = N''Doc_circulation_db_data'', FILENAME = N''' + REPLACE(@data, '''', '''''') + N'Doc_circulation_db_rgr2.mdf'',
+    ON PRIMARY (NAME = N''Doc_circulation_db_data'', FILENAME = N''' + REPLACE(@data, '''', '''''') + N'Doc_circulation_db_' + @fileTag + N'.mdf'',
         SIZE = 16MB, MAXSIZE = 256MB, FILEGROWTH = 8MB)
-    LOG ON (NAME = N''Doc_circulation_db_log'', FILENAME = N''' + REPLACE(@log, '''', '''''') + N'Doc_circulation_db_rgr2_log.ldf'',
+    LOG ON (NAME = N''Doc_circulation_db_log'', FILENAME = N''' + REPLACE(@log, '''', '''''') + N'Doc_circulation_db_' + @fileTag + N'_log.ldf'',
         SIZE = 8MB, MAXSIZE = 128MB, FILEGROWTH = 8MB);';
     EXEC sys.sp_executesql @sql;
 END;

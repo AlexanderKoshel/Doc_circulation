@@ -104,3 +104,6 @@ BACKUP COPY_ONLY не меняет базу дифференциального �
 Источники: исходная модель репозитория, оригинальное задание и Microsoft Learn:
 [GROUP BY](https://learn.microsoft.com/en-us/sql/t-sql/queries/select-group-by-transact-sql),
 [PIVOT и UNPIVOT](https://learn.microsoft.com/en-us/sql/t-sql/queries/from-using-pivot-and-unpivot).
+
+При создании новой БД физические MDF/LDF получают уникальный GUID в имени.
+Это исключает конфликт с файлами другого экземпляра LocalDB; существующие файлы сохраняются.
