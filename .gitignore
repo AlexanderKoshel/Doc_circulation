@@ -6,3 +6,6 @@ reports/rgr2/artifacts/
 *.mdf
 *.ldf
 *.bak
+
+# Lab 1 generated results
+lab-01/artifacts/
